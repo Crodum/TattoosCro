@@ -1,0 +1,6 @@
+Tooltip_EN = {
+  Tooltip_ETP_TattooParlor = "Tattoo Parlor",
+  Tooltip_ETP_TooltipParlor = "Opens the Tattoo Parlor UI",
+  Tooltip_ETP_MissingToRemove = "Missing %1 to remove tattoos.",
+  Tooltip_ETP_MissingToAdd = "Missing %1 to add tattoos.",
+}

@@ -1,0 +1,181 @@
+module ElliesTattooParlor 
+{
+	imports 
+	{
+		Base
+	}
+	
+	item TattoosInkBox
+	{
+		Type = Drainable,
+		DisplayCategory = Drainable,
+		UseDelta = 0.4,
+		DisplayName = Tattoos Ink Box,
+		Icon = TattoosInkBox01,
+		Weight = 0.5,
+		StaticModel = InkBoxes,
+		UseWhileEquipped = false,
+		StaticModel = InkBoxes,
+		WorldStaticModel = InkBoxes_Ground,
+		ReplaceInSecondHand = Bag_InkBoxes_LHand holdingbagleft,
+        ReplaceInPrimaryHand = Bag_InkBoxes_RHand holdingbagright,
+	}
+
+	item FilledTattooNeedle
+	{
+		DisplayName = Filled Tattoo Needle,				
+	    DisplayCategory = Appearance,
+		Type = Drainable,
+		Weight = 0.01,		
+		Icon = FilledTattooNeedle01,
+		UseWhileEquipped = false,			
+		UseDelta = 0.2,
+		MetalValue = 1,	
+		MakeUpType = Tattoo,							
+		ReplaceOnDeplete = EmptyTattooNeedle,
+		WorldStaticModel = TattooMachine_Ground,
+		OnCreate = SpecialLootSpawns.OnCreateColorFromDefinition,		
+		StaticModel = TattooMachine,		
+		ReplaceInSecondHand = Bag_TattooMachine_LHand holdingbagleft,
+        ReplaceInPrimaryHand = Bag_TattooMachine_RHand holdingbagright, 
+	}
+
+	item EmptyTattooNeedle
+	{
+		Type = Normal,
+	    DisplayCategory = Appearance,		
+		DisplayName = Empty Tattoo Needle,
+		Icon = EmptyTattooNeedle01,
+		Weight = 0.01,
+		StaticModel = TattooMachine,
+		WorldStaticModel = TattooMachine_Ground,
+		ReplaceInSecondHand = Bag_TattooMachine_LHand holdingbagleft,
+        ReplaceInPrimaryHand = Bag_TattooMachine_RHand holdingbagright,
+	}
+
+	item SmallPaintBrush
+	{
+		Type = Normal,
+	    DisplayCategory = Appearance,		
+		DisplayName = Small Paint Brush,
+		Icon = SmallPaintBrush,
+		Weight = 0.01,
+		StaticModel = SmallPaintBrush,
+		WorldStaticModel = SmallPaintBrush_Ground,
+		ReplaceInSecondHand = Bag_SmallPaintBrush_LHand holdingbagleft,
+        ReplaceInPrimaryHand = Bag_SmallPaintBrush_RHand holdingbagright,
+	}
+
+	item AcidBrush
+	{
+		Type = Drainable,
+		UseDelta = 0.1,
+		ReplaceOnDeplete = SmallPaintBrush,
+		DisplayName = Acid Brush,
+		Icon = AcidBrush01,
+		MakeUpType = TattooRemoval,
+		Weight = 0.01,
+		UseWhileEquipped = false,		
+		StaticModel = SmallPaintBrush,
+		WorldStaticModel = SmallPaintBrush_Ground,
+		ReplaceInSecondHand = Bag_SmallPaintBrush_LHand holdingbagleft,
+        ReplaceInPrimaryHand = Bag_SmallPaintBrush_RHand holdingbagright,
+	}
+
+	item LacticAcid
+	{
+		Type = Drainable,	
+		UseDelta = 0.1,
+		DisplayName = Lactic Acid,
+		Icon = LacticAcid01,
+		Weight = 0.1,
+		UseWhileEquipped = false,
+		StaticModel = LacticAcid,
+		WorldStaticModel = LacticAcid_Ground,
+		ReplaceInSecondHand = Bag_LacticAcid_LHand holdingbagleft,
+        ReplaceInPrimaryHand = Bag_LacticAcid_RHand holdingbagright,
+	}
+
+	craftRecipe FillTattooNeedle{
+        timedAction = Making,
+		Time = 30,
+		OnCreate = Recipe.OnCreate.FillTattooNeedle,
+		OnTest = Recipe.OnTest.FillTattooNeedle,
+		Tags = InHandCraft,
+		inputs{
+			item 1 [ElliesTattooParlor.EmptyTattooNeedle] flags[NotFull],
+			item 1 [ElliesTattooParlor.TattoosInkBox],
+		}
+		outputs{
+			item 1 ElliesTattooParlor.FilledTattooNeedle,
+		}
+	}	
+
+	craftRecipe DoseBrushInAcid{
+        timedAction = Making,
+		Time = 30,
+		OnCreate = Recipe.OnCreate.DoseBrushInAcid,
+		OnTest = Recipe.OnTest.DoseBrushInAcid,
+		Tags = InHandCraft,
+		inputs{
+			item 1 [ElliesTattooParlor.SmallPaintBrush] flags[NotFull],
+			item 1 [ElliesTattooParlor.LacticAcid],
+		}
+		outputs{
+			item 1 ElliesTattooParlor.AcidBrush,
+		}
+	}	
+
+	craftRecipe DIYTattooNeedle{
+        timedAction = Making,
+		Time = 30,
+		OnCreate = Recipe.OnCreate.DIYTattooNeedle,
+		OnTest = Recipe.OnTest.DIYTattooNeedle,
+		Tags = InHandCraft,
+		inputs{
+			item 1 [Base.Battery] flags[NotEmpty;ItemCount],
+			item 1 [Base.ElectricWire],
+			item 1 [Base.ElectronicsScrap],
+			item 1 [Base.Spoon],
+			item 1 tags[SewingNeedle] flags[MayDegradeLight],
+			item 1 [Base.DuctTape;Base.Scotchtape;Base.FiberglassTape] flags[NotEmpty;ItemCount],
+			item 1 [Base.Pen;Base.BluePen;Base.RedPen;Base.GreenPen;Base.PenSpiffo;Base.PenMultiColor],
+			item 1 [Base.Button],
+		}
+		outputs{
+			item 1 ElliesTattooParlor.EmptyTattooNeedle,
+		}
+	}
+
+	craftRecipe DIYTattooINK{
+        timedAction = Making,
+		Time = 30,
+		OnCreate = Recipe.OnCreate.DIYTattooInK,
+		OnTest = Recipe.OnTest.DIYTattooInK,
+		Tags = InHandCraft,
+		inputs{
+			item 7 [Base.Charcoal;Base.CharcoalCrafted],
+			item 7 [Base.Disinfectant] mode:destroy flags[NotEmpty;ItemCount],
+			item 7 [Base.HairDyeCommon;Base.HairDyeUncommon;Base.HairDyeRare] mode:destroy flags[NotEmpty;ItemCount],
+		}
+		outputs{
+			item 1 ElliesTattooParlor.TattoosInkBox,
+		}
+	}	
+
+	craftRecipe DIYLacticAcid{
+        timedAction = Making,
+		Time = 30,
+		OnCreate = Recipe.OnCreate.DIYLacticAcid,
+		OnTest = Recipe.OnTest.DIYLacticAcid,
+		Tags = InHandCraft,
+		inputs{
+			item 1 [Base.Disinfectant],
+			item 1 [*],
+			-fluid 0.4 [CowMilk],			
+		}
+		outputs{
+			item 1 ElliesTattooParlor.LacticAcid,
+		}
+	}				
+}

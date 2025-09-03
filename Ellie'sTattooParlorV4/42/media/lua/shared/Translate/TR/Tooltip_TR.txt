@@ -1,0 +1,6 @@
+Tooltip_TR = { 
+  Tooltip_ETP_TattooParlor = "Dövme Salonu",
+  Tooltip_ETP_TooltipParlor = "Dövme Salonu Arayüzünü aç",
+  Tooltip_ETP_MissingToRemove = "Dövmeleri kaldırmak için %1 eksik.",
+  Tooltip_ETP_MissingToAdd = "Dövme eklemek için %1 eksik.",
+}
